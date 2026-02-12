@@ -1,0 +1,76 @@
+body {
+    font-family: sans-serif;
+    padding: 20px;
+}
+
+.gallery {
+    display: grid;
+    gap: 10px;
+    height: 600px;
+}
+
+.card {
+    background-color: #999;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 10px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px black;
+}
+
+.t { grid-area: tennis; background-image: url('img/img_1.jpg'); }
+.h { grid-area: hiking; background-image: url('img/img_2.jpg'); }
+.r { grid-area: running; background-image: url('img/img_3.jpg'); }
+.c { grid-area: cycling; background-image: url('img/img_4.jpg'); }
+.y { grid-area: yoga; background-image: url('img/img_5.jpg'); }
+.s { grid-area: swimming; background-image: url('img/img_6.jpg'); }
+
+@media (min-width: 1024px) {
+    .gallery {
+        grid-template-areas:
+            "tennis hiking running cycling"
+            "yoga hiking swimming swimming";
+        grid-template-columns: 1fr 1.5fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+    .gallery {
+        grid-template-areas:
+            "tennis hiking running"
+            "tennis hiking cycling"
+            "yoga swimming swimming";
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+    }
+}
+
+@media (max-width: 767px) and (min-width: 610px) {
+    .gallery {
+        height: auto;
+        grid-template-areas:
+            "tennis running"
+            "hiking hiking"
+            "cycling yoga"
+            "swimming swimming";
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 200px;
+    }
+}
+
+@media (max-width: 609px) {
+    .gallery {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .card {
+        height: 150px;
+    }
+}
